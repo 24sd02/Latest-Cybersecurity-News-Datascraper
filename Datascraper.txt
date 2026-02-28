@@ -1,0 +1,32 @@
+Python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+...                     "title": title_elem.get_text(strip=True),
+...                     "link": link_elem.get('href'),
+...                     "date": date_elem.get_text(strip=True) if date_elem else "No date",
+...                     "timestamp": datetime.now().isoformat()
+...                 })
+...
+...         return articles
+...     except Exception as e:
+...         print(f"Error fetching news: {e}")
+...         return []
+...
+... def display_news(articles):
+...     print("\n--- Latest Cybersecurity News from The Hacker News ---")
+...     for i, article in enumerate(articles, 1):
+...         print(f"\n{i}. {article['title']}")
+...         print(f"   Date: {article['date']}")
+...         print(f"   URL:  {article['link']}")
+...     print("\n------------------------------------------------------")
+...
+... def save_to_json(articles):
+...     filename = "cybersec_news.json"
+...     with open(filename, 'w', encoding='utf-8') as f:
+...         json.dump(articles, f, indent=4)
+...     print(f"\nSuccessfully saved {len(articles)} articles to {filename}")
+...
+... if __name__ == "__main__":
+...     news_items = fetch_cybersecurity_news()
+...     display_news(news_items)
+...     save_to_json(news_items)
+...
